@@ -1,13 +1,14 @@
+
 package com.hasib.assistivetouch;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
+import android.content.ComponentName;
 import android.content.Context;
 import android.graphics.Path;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
-import android.text.TextUtils;
 import android.widget.Toast;
 
 public class TouchAccessibilityService
@@ -23,8 +24,7 @@ public class TouchAccessibilityService
 
     @Override
     public void onAccessibilityEvent(
-            android.view.accessibility.AccessibilityEvent event
-    ) {
+            android.view.accessibility.AccessibilityEvent event) {
         // No screen content is collected.
     }
 
@@ -49,11 +49,10 @@ public class TouchAccessibilityService
             return false;
         }
 
-        android.content.ComponentName component =
-                new android.content.ComponentName(
-                        context,
-                        TouchAccessibilityService.class
-                );
+        ComponentName component = new ComponentName(
+                context,
+                TouchAccessibilityService.class
+        );
 
         return enabledServices.contains(
                 component.flattenToString()
@@ -71,25 +70,23 @@ public class TouchAccessibilityService
 
     private void performMenuGesture() {
 
-        final float density = getResources()
+        float density = getResources()
                 .getDisplayMetrics().density;
 
-        final int width = getResources()
+        int width = getResources()
                 .getDisplayMetrics().widthPixels;
 
-        final int height = getResources()
+        int height = getResources()
                 .getDisplayMetrics().heightPixels;
 
         float startY = height - (2 * density);
         float endY = height * 0.68f;
 
         Path leftFinger = new Path();
-
         leftFinger.moveTo(width * 0.40f, startY);
         leftFinger.lineTo(width * 0.40f, endY);
 
         Path rightFinger = new Path();
-
         rightFinger.moveTo(width * 0.60f, startY);
         rightFinger.lineTo(width * 0.60f, endY);
 
@@ -111,19 +108,19 @@ public class TouchAccessibilityService
 
         boolean dispatched = dispatchGesture(
                 gesture,
-                new GestureDescription.GestureResultCallback() {
+                new AccessibilityService.GestureResultCallback() {
 
                     @Override
                     public void onCompleted(
-                            GestureDescription gestureDescription
-                    ) {
+                            GestureDescription gestureDescription) {
+
                         super.onCompleted(gestureDescription);
                     }
 
                     @Override
                     public void onCancelled(
-                            GestureDescription gestureDescription
-                    ) {
+                            GestureDescription gestureDescription) {
+
                         super.onCancelled(gestureDescription);
 
                         Toast.makeText(
